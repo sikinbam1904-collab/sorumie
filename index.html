@@ -2622,40 +2622,6 @@
 .order-inline-editor:not([hidden]){display:block!important}
 
 .admin-order-count{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin-left:5px;border-radius:999px;background:#e53965;color:#fff;font-size:10px;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(180,30,70,.25);vertical-align:middle;}
-
-/* Whole-site uploaded background layer */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,var(--site-bg-wash,.35)),rgba(255,255,255,var(--site-bg-wash,.35))),var(--site-bg-image,none);background-position:center;background-size:cover;background-repeat:no-repeat;}
-body{position:relative;isolation:isolate;}
-/* Ensure selected heading-card shape also affects visible section heading cards */
-body[data-heading-shape="soft"] .page-header-card,body[data-heading-shape="soft"] .contact-header{border-radius:18px!important;}
-body[data-heading-shape="capsule"] .page-header-card,body[data-heading-shape="capsule"] .contact-header{border-radius:999px!important;}
-body[data-heading-shape="ticket"] .page-header-card,body[data-heading-shape="ticket"] .contact-header{clip-path:polygon(2% 0,98% 0,100% 50%,98% 100%,2% 100%,0 50%);}
-body[data-heading-shape="arch"] .page-header-card,body[data-heading-shape="arch"] .contact-header{border-radius:48% 48% 18px 18px / 24% 24% 18px 18px!important;}
-body[data-heading-shape="scallop"] .page-header-card,body[data-heading-shape="scallop"] .contact-header{border-radius:28px 12px 28px 12px!important;}
-body[data-heading-shape="ribbon"] .page-header-card,body[data-heading-shape="ribbon"] .contact-header{border:3px double var(--pink-accent)!important;}
-
-  /* Keep animated heart/sparkle layers visible for every selectable card shape.
-     Ticket's clip-path used to clip the child animation layer completely. */
-  .fx-section-host { clip-path: none !important; overflow: visible !important; position: relative !important; isolation: isolate; }
-  .fx-section-host > .fx-section-layer {
-    clip-path: none !important;
-    border-radius: inherit;
-    overflow: visible !important;
-    isolation: isolate;
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    pointer-events: none !important;
-  }
-  .fx-section-host { transform-style: preserve-3d; }
-  .fx-section-host > .fx-section-layer > span { pointer-events:none !important; }
-  .fx-section-host > *:not(.fx-section-layer) { position: relative; z-index: 2; }
-  .fx-section-host > .fx-section-layer { z-index: 1; }
-
-/* Shape presets may use masks/clip-path; keep the heart/sparkle layer above the card surface. */
-.fx-section-host { -webkit-mask-image:none !important; mask-image:none !important; }
-.fx-section-host > .fx-section-layer { z-index: 5 !important; }
 </style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -3213,12 +3179,6 @@ body[data-heading-shape="ribbon"] .page-header-card,body[data-heading-shape="rib
     <div id="duoColorControls" style="margin-top:10px; background:rgba(255,255,255,0.72); border:1.5px solid var(--pink-2); border-radius:14px; padding:10px;">
       <div style="font-size:11px; font-weight:700; color:var(--pink-deep); margin-bottom:6px;">โหมดการใช้ธีม 2 สี &amp; พื้นหลังเคลื่อนไหว</div>
       <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
-        <div id="themeColorCountControl" style="font-size:10.5px;margin:5px 0 7px;color:var(--text-main);">
-          <b>จำนวนสีจากภาพ:</b>
-          <label style="margin-left:8px;"><input type="radio" name="themeColorCount" value="1" onchange="toggleThemeColorCount()"> ใช้ 1 สี</label>
-          <label style="margin-left:8px;"><input type="radio" name="themeColorCount" value="2" checked onchange="toggleThemeColorCount()"> ใช้ 2 สี</label>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
         <label style="font-size:10.5px; color:var(--text-main); display:flex; align-items:center; gap:4px;">
           สีที่ 1: <input type="color" id="duoColor1Input" value="#f093c0" onchange="onDuoControlChange()" style="width:32px; height:24px; border:none; background:none; cursor:pointer;">
         </label>
@@ -3243,11 +3203,9 @@ body[data-heading-shape="ribbon"] .page-header-card,body[data-heading-shape="rib
     </div>
 
     <div id="extractedPaletteBox" style="display:none; text-align:center; background:#fff; border:1.5px solid var(--pink-soft); border-radius:16px; padding:10px; margin-bottom:10px;">
-      <div style="font-size:11px; font-weight:700; color:var(--text-main);">ชุดสีที่ดูดได้ (เลือกสีหลัก 1 สี หรือเลือกสีรองเพิ่มได้)</div>
+      <div style="font-size:11px; font-weight:700; color:var(--text-main);">ชุดสีที่ดูดได้ (แตะวงกลมสีเพื่อสลับสีหลักได้)</div>
       <div class="swatch-row" id="extractedSwatches"></div>
     </div>
-
-    <button class="btn-pink" id="saveExtractedThemeBtn" style="width:100%;margin:0 0 9px;" onclick="saveExtractedTheme()">บันทึกธีมสีที่เลือก</button>
 
     <div style="display:flex; gap:8px;">
       <button class="btn-soft" style="flex:1;" onclick="resetDefaultTheme()">รีเซ็ตสีพาสเทลเดิม</button>
@@ -3453,20 +3411,29 @@ body[data-heading-shape="ribbon"] .page-header-card,body[data-heading-shape="rib
       <div style="display:flex;gap:7px;"><button class="btn-soft" style="flex:1;" onclick="saveUIButtonOpacity()">บันทึกความจาง</button><button class="btn-soft" style="flex:1;" onclick="clearUIButtonBackground()">ลบพื้นหลังปุ่มนี้</button></div>
 
       <hr style="border:0;border-top:1px solid var(--pink-soft);margin:12px 0;">
-      <div class="setting-group-title">ภาพพื้นหลังเว็บไซต์</div>
-      <p style="font-size:10px;color:var(--text-muted);margin:3px 0 7px;">เลือกรูปพื้นหลังให้ทั้งเว็บไซต์ และปรับความจางเพื่อให้อ่านข้อความได้ชัดเจน</p>
-      <label for="siteBackgroundInput" class="btn-soft" style="display:block;text-align:center;cursor:pointer;margin-bottom:7px;">＋ อัปโหลดภาพพื้นหลังเว็บไซต์</label>
-      <input id="siteBackgroundInput" type="file" accept="image/*" style="display:none" onchange="uploadSiteBackground(event)">
-      <label style="font-size:10px;color:var(--text-muted);">ความจางของภาพพื้นหลัง <span id="siteBackgroundOpacityLabel">35%</span></label>
-      <input id="siteBackgroundOpacity" type="range" min="0" max="95" value="35" style="width:100%;" oninput="previewSiteBackgroundOpacity(this.value)">
-      <div style="display:flex;gap:7px;"><button class="btn-soft" style="flex:1;" onclick="saveSiteBackgroundOpacity()">บันทึกความจาง</button><button class="btn-soft" style="flex:1;" onclick="clearSiteBackground()">ลบภาพพื้นหลัง</button></div>
-
-      <hr style="border:0;border-top:1px solid var(--pink-soft);margin:12px 0;">
       <div class="setting-group-title">เอฟเฟกต์กรอบการ์ดแต่ละส่วน (หัวใจ / หัวใจวิ้งๆ / ดาว)</div>
       <p style="font-size:10px;color:var(--text-muted);margin-bottom:7px;">เลือกเปิด-ปิด และเลือกรูปแบบเอฟเฟกต์ลอยน่ารักๆ แยกตามแต่ละหมวดการ์ดได้เลยค่ะ</p>
       <div id="sectionCardFxAdminList" style="display:grid;gap:6px;"></div>
 
-
+      <hr style="border:0;border-top:1px solid var(--pink-soft);margin:12px 0;">
+      <div class="setting-group-title">กรอบตกแต่งแบบ Custom PNG</div>
+      <select id="customFrameTarget" class="input-box" onchange="loadCustomFrameControls()">
+        <option value="brandHeaderBar">แถบชื่อร้านด้านบน</option>
+        <option value="contactHeaderBtn">หัวข้อ Contact</option>
+        <option value="tabReview">หัวข้อ Review</option>
+        <option value="tabQueue">หัวข้อ Queue &amp; Status</option>
+        <option value="shopHeaderBar">แถบร้านค้าเหนือแบนเนอร์</option>
+      </select>
+      <label for="customFrameInput" class="btn-soft" style="display:block;text-align:center;cursor:pointer;margin-bottom:7px;">＋ อัปโหลดกรอบ PNG โปร่งใส</label>
+      <input id="customFrameInput" type="file" accept="image/png" style="display:none" onchange="uploadCustomFrame(event)">
+      <div id="customFrameStatus" style="font-size:10px;color:var(--text-muted);margin:5px 0 8px;">ยังไม่ได้ตั้งค่ากรอบสำหรับส่วนนี้</div>
+      <label style="font-size:10px;color:var(--text-muted);">ขนาดกรอบ <span id="customFrameScaleLabel">100%</span></label>
+      <input id="customFrameScale" type="range" min="80" max="150" value="100" style="width:100%;" oninput="previewCustomFrameControls()">
+      <label style="font-size:10px;color:var(--text-muted);">ระยะล้ำออกจากขอบ <span id="customFrameBleedLabel">18px</span></label>
+      <input id="customFrameBleed" type="range" min="0" max="60" value="18" style="width:100%;" oninput="previewCustomFrameControls()">
+      <label style="font-size:10px;color:var(--text-muted);">ความจาง <span id="customFrameOpacityLabel">100%</span></label>
+      <input id="customFrameOpacity" type="range" min="20" max="100" value="100" style="width:100%;" oninput="previewCustomFrameControls()">
+      <div style="display:flex;gap:7px;margin-top:7px;"><button class="btn-pink" style="flex:1;" onclick="saveCustomFrameControls()">บันทึกกรอบ</button><button class="btn-soft" style="flex:1;" onclick="clearCustomFrame()">ลบกรอบส่วนนี้</button></div>
     </div>
 
     <button style="width:100%;border:0;border-radius:12px;padding:10px;background:var(--pink-2);color:var(--pink-deep);font-weight:700;cursor:pointer;" onclick="adminLogout()">ออกจากระบบแอดมิน</button>
@@ -3993,7 +3960,7 @@ body[data-heading-shape="ribbon"] .page-header-card,body[data-heading-shape="rib
         renderBrandingImages();
       }
     });
-    db.collection('settings').doc('customFrames').onSnapshot(doc=>{if(doc.exists){localStorage.setItem('pastelCustomFrames','{}');applyCustomFrames();}});
+    db.collection('settings').doc('customFrames').onSnapshot(doc=>{if(doc.exists){localStorage.setItem('pastelCustomFrames',JSON.stringify(doc.data()));applyCustomFrames();loadCustomFrameControls();}});
     db.collection('settings').doc('headingCardStyle').onSnapshot(doc=>{if(doc.exists&&doc.data().shape){localStorage.setItem('pastelHeadingCardShape',doc.data().shape);loadHeadingCardShape(doc.data().shape);}});
     db.collection('settings').doc('extraBranding').onSnapshot(doc => {
       if(doc.exists){extraBranding={...extraBranding,...doc.data()};localStorage.setItem('pastelExtraBranding',JSON.stringify(extraBranding));renderExtraBranding();}
@@ -5720,23 +5687,15 @@ ${lines}
           btn.className = 'swatch-chip';
           btn.style.background = hex;
           btn.title = `ใช้สีจริงจากภาพ ${hex}`;
-          btn.onclick = async () => {
-            const count = document.querySelector('input[name="themeColorCount"]:checked')?.value || '2';
-            const nextSec = count === '1' ? hex : (palette.find(x => x !== hex) || hex);
-            const mode = document.getElementById('duoMixModeSelect')?.value || duoColorState.mixMode || 'both';
-            const pri = document.querySelector('input[name="duoPrimaryRadio"]:checked')?.value || 'c1';
-            const c1El = document.getElementById('duoColor1Input'); if (c1El) c1El.value = hex;
-            const c2El = document.getElementById('duoColor2Input'); if (c2El) c2El.value = nextSec;
-            applyDuoThemeConfig(hex, nextSec, mode, pri);
-            await saveExtractedTheme();
-            showToast(`บันทึกธีมสีตาม ${hex} แล้ว ✨`);
+          btn.onclick = () => {
+            const nextSec = palette.find(x => x !== hex) || '';
+            applyThemeFromAccent(hex, nextSec);
+            showToast(`ปรับโทนสีเว็บตาม ${hex} แล้ว ✨`);
           };
           swatchRow.appendChild(btn);
         });
 
-        const mode = document.getElementById('duoMixModeSelect')?.value || duoColorState.mixMode || 'both';
-        const pri = document.querySelector('input[name="duoPrimaryRadio"]:checked')?.value || 'c1';
-        applyDuoThemeConfig(primaryHex, secondaryHex || primaryHex, mode, pri);
+        applyThemeFromAccent(primaryHex, secondaryHex);
         document.getElementById('extractedPaletteBox').style.display = 'block';
         showToast('ดูดสีจริงจากรูปภาพเรียบร้อยแล้ว 🎨');
       };
@@ -6326,8 +6285,32 @@ ${lines}
   }
 
   function applyCustomFrames() {
-    document.querySelectorAll('.custom-frame-overlay').forEach(el => el.remove());
-    document.querySelectorAll('.custom-frame-host').forEach(el => el.classList.remove('custom-frame-host'));
+    const frames = getCustomFrames();
+    Object.entries(CUSTOM_FRAME_META).forEach(([key, meta]) => {
+      const host = document.querySelector(meta.selector);
+      if (!host) return;
+      const cfg = frames[key];
+      let overlay = host.querySelector(':scope > .custom-frame-overlay');
+      if (!cfg || !cfg.url) {
+        host.classList.remove('custom-frame-host');
+        if (overlay) overlay.remove();
+        return;
+      }
+      host.classList.add('custom-frame-host');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'custom-frame-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+        host.prepend(overlay);
+      }
+      const scale = Math.max(0.5, Math.min(2, Number(cfg.scale ?? 1)));
+      const bleed = Math.max(0, Math.min(90, Number(cfg.bleed ?? meta.defaultBleed)));
+      const opacity = Math.max(0.1, Math.min(1, Number(cfg.opacity ?? 1)));
+      overlay.style.setProperty('--custom-frame-image', `url("${String(cfg.url).replace(/"/g, '%22')}")`);
+      overlay.style.setProperty('--custom-frame-scale', String(scale));
+      overlay.style.setProperty('--custom-frame-bleed', `${bleed}px`);
+      overlay.style.setProperty('--custom-frame-opacity', String(opacity));
+    });
   }
 
   function loadCustomFrameControls() {
@@ -6437,7 +6420,7 @@ ${lines}
     if (sel) sel.value = s;
   }
 
-  function previewHeadingCardShape(shape) { document.body.setAttribute('data-heading-shape', shape || 'soft'); document.documentElement.style.setProperty('--heading-card-shape', shape || 'soft'); }
+  function previewHeadingCardShape(shape) { document.body.setAttribute('data-heading-shape', shape || 'soft'); }
 
   async function saveHeadingCardShape() {
     const shape = document.getElementById('headingCardShapeSelect')?.value || 'soft';
@@ -6535,9 +6518,6 @@ ${lines}
   }
 
   function syncDuoPickerUI() {
-    const savedCount = (() => { try { return JSON.parse(localStorage.getItem('pastelDuoColorState') || '{}').colorCount; } catch(e) { return '2'; } })();
-    const countRadio = document.querySelector(`input[name="themeColorCount"][value="${savedCount || '2'}"]`);
-    if (countRadio) countRadio.checked = true;
     const c1El = document.getElementById('duoColor1Input');
     const c2El = document.getElementById('duoColor2Input');
     const modeEl = document.getElementById('duoMixModeSelect');
@@ -6568,12 +6548,6 @@ ${lines}
       mixMode: mixMode || 'both',
       primaryChoice: primaryChoice || 'c1'
     };
-    try {
-      const oldSaved = JSON.parse(localStorage.getItem('pastelDuoColorState') || '{}');
-      localStorage.setItem('pastelDuoColorState', JSON.stringify({ ...oldSaved, ...duoColorState, colorCount: oldSaved.colorCount || '2', savedAt: Date.now() }));
-      localStorage.setItem('pastelCustomThemeAccent', duoColorState.color1);
-      localStorage.setItem('pastelCustomThemeSecondary', duoColorState.color2);
-    } catch(e) {}
     const root = document.documentElement;
     const blendedHex = blendTwoHex(duoColorState.color1, duoColorState.color2, 0.5);
     const chosenPrimary = duoColorState.primaryChoice === 'c2' ? duoColorState.color2 : duoColorState.color1;
@@ -6628,37 +6602,9 @@ ${lines}
     initSectionHeartAndTwinkleFX();
   }
 
-  function toggleThemeColorCount() {
-    const count = document.querySelector('input[name="themeColorCount"]:checked')?.value || '2';
-    const second = document.getElementById('duoColor2Input');
-    const secondLabel = second?.closest('label');
-    if (secondLabel) secondLabel.style.opacity = count === '1' ? '.38' : '1';
-    if (second) { second.disabled = count === '1'; if (count === '1') second.value = document.getElementById('duoColor1Input')?.value || second.value; }
-    onDuoControlChange();
-  }
-
-  async function saveExtractedTheme() {
-    const count = document.querySelector('input[name="themeColorCount"]:checked')?.value || '2';
-    const c1 = document.getElementById('duoColor1Input')?.value || duoColorState.color1 || '#ee91bd';
-    const c2 = count === '1' ? c1 : (document.getElementById('duoColor2Input')?.value || duoColorState.color2 || c1);
-    const mixMode = document.getElementById('duoMixModeSelect')?.value || duoColorState.mixMode || 'both';
-    const primaryChoice = document.querySelector('input[name="duoPrimaryRadio"]:checked')?.value || 'c1';
-    applyDuoThemeConfig(c1, c2, mixMode, primaryChoice);
-    const saved = { ...duoColorState, colorCount: count, savedAt: Date.now() };
-    localStorage.setItem('pastelDuoColorState', JSON.stringify(saved));
-    localStorage.setItem('pastelCustomThemeAccent', c1);
-    localStorage.setItem('pastelCustomThemeSecondary', c2);
-    if (isFirebaseConfigured) {
-      try { await db.collection('settings').doc('customTheme').set(saved, { merge: true }); }
-      catch (e) { showToast('ใช้ธีมแล้ว แต่บันทึกขึ้น Firebase ไม่สำเร็จ: ' + (e.message || e)); return; }
-    }
-    showToast('บันทึกธีมสีจากรูปเรียบร้อยแล้วค่ะ 🎨');
-  }
-
   function onDuoControlChange() {
     const c1 = document.getElementById('duoColor1Input')?.value || duoColorState.color1;
-    const oneColor = document.querySelector('input[name="themeColorCount"]:checked')?.value === '1';
-    const c2 = oneColor ? c1 : (document.getElementById('duoColor2Input')?.value || duoColorState.color2);
+    const c2 = document.getElementById('duoColor2Input')?.value || duoColorState.color2;
     const mixMode = document.getElementById('duoMixModeSelect')?.value || 'both';
     const checkedRadio = document.querySelector('input[name="duoPrimaryRadio"]:checked');
     const primaryChoice = checkedRadio ? checkedRadio.value : 'c1';
@@ -7129,68 +7075,6 @@ ${lines}
     finally { event.target.value = ''; }
   }
 
-  function applySiteBackground(cfg) {
-    const root = document.documentElement;
-    if (cfg && cfg.url) {
-      root.style.setProperty('--site-bg-image', `url("${cfg.url}")`);
-      root.style.setProperty('--site-bg-wash', String((cfg.opacity ?? 35) / 100));
-    } else {
-      root.style.removeProperty('--site-bg-image');
-      root.style.removeProperty('--site-bg-wash');
-    }
-    const slider = document.getElementById('siteBackgroundOpacity');
-    const label = document.getElementById('siteBackgroundOpacityLabel');
-    if (slider && cfg) slider.value = cfg.opacity ?? 35;
-    if (label && slider) label.textContent = `${slider.value}%`;
-  }
-
-  function previewSiteBackgroundOpacity(value) {
-    const n = Math.max(0, Math.min(95, Number(value) || 0));
-    document.documentElement.style.setProperty('--site-bg-wash', String(n / 100));
-    const label = document.getElementById('siteBackgroundOpacityLabel');
-    if (label) label.textContent = `${n}%`;
-    try { const cfg = JSON.parse(localStorage.getItem('pastelSiteBackground') || '{}'); if (cfg.url) { cfg.opacity = n; localStorage.setItem('pastelSiteBackground', JSON.stringify(cfg)); } } catch(e) {}
-  }
-
-  async function uploadSiteBackground(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      showToast('กำลังอัปโหลดภาพพื้นหลังเว็บไซต์... ⏳');
-      const url = await uploadToCloudinary(file);
-      const opacity = Number(document.getElementById('siteBackgroundOpacity')?.value ?? 35);
-      const cfg = { url, opacity };
-      localStorage.setItem('pastelSiteBackground', JSON.stringify(cfg));
-      applySiteBackground(cfg);
-      if (isFirebaseConfigured) await db.collection('settings').doc('siteBackground').set(cfg, { merge: true });
-      showToast('ตั้งค่าภาพพื้นหลังเว็บไซต์แล้วค่ะ ✨');
-    } catch (e) { showToast('อัปโหลดภาพพื้นหลังไม่สำเร็จ: ' + (e.message || e)); }
-    finally { event.target.value = ''; }
-  }
-
-  async function saveSiteBackgroundOpacity() {
-    let cfg = {};
-    try { cfg = JSON.parse(localStorage.getItem('pastelSiteBackground') || '{}'); } catch (e) {}
-    if (!cfg.url) return showToast('กรุณาอัปโหลดภาพพื้นหลังก่อนค่ะ');
-    cfg.opacity = Number(document.getElementById('siteBackgroundOpacity')?.value ?? 35);
-    localStorage.setItem('pastelSiteBackground', JSON.stringify(cfg));
-    applySiteBackground(cfg);
-    if (isFirebaseConfigured) {
-      try { await db.collection('settings').doc('siteBackground').set(cfg, { merge: true }); }
-      catch (e) { showToast('บันทึกความจางไม่สำเร็จ: ' + e.message); return; }
-    }
-    showToast('บันทึกความจางของภาพพื้นหลังแล้วค่ะ');
-  }
-
-  async function clearSiteBackground() {
-    localStorage.removeItem('pastelSiteBackground');
-    applySiteBackground(null);
-    if (isFirebaseConfigured) {
-      try { await db.collection('settings').doc('siteBackground').delete(); } catch (e) {}
-    }
-    showToast('ลบภาพพื้นหลังเว็บไซต์แล้วค่ะ');
-  }
-
   function applySavedUIButtonBackgrounds() {
     let map = {};
     try { map = JSON.parse(localStorage.getItem('pastelUIButtonBgMap') || '{}'); } catch (e) {}
@@ -7218,8 +7102,7 @@ ${lines}
     if (!map[targetId]?.url) return showToast('เลือกพื้นหลังให้ส่วนนี้ก่อนค่ะ');
     map[targetId].opacity = opacity;
     localStorage.setItem('pastelUIButtonBgMap', JSON.stringify(map));
-    try { const savedSiteBg = JSON.parse(localStorage.getItem('pastelSiteBackground') || 'null'); if (savedSiteBg) applySiteBackground(savedSiteBg); } catch (e) {}
-  applySavedUIButtonBackgrounds();
+    applySavedUIButtonBackgrounds();
     showToast('บันทึกความจางแล้วค่ะ ✨');
   }
 
@@ -7252,7 +7135,6 @@ ${lines}
     showToast('ลบพื้นหลังของส่วนนี้แล้วค่ะ');
   }
 
-  loadHeadingCardShape(localStorage.getItem('pastelHeadingCardShape') || 'soft');
   loadSectionCardFxConfig();
   const savedThemeAccent = localStorage.getItem('pastelCustomThemeAccent');
   const savedThemeSecondary = localStorage.getItem('pastelCustomThemeSecondary') || '';
@@ -7694,737 +7576,5 @@ ${lines}
 
 </script>
 
-<script>
-(function(){
-  let mascotTypingTimer = null;
-  let mascotRestartTimer = null;
-  function startMascotTypewriter(customText) {
-    const el = document.getElementById('mascotTypingText');
-    if (!el) return;
-    const fullText = (customText || localStorage.getItem('pastelMascotMessage') || el.getAttribute('data-full-text') || el.textContent || 'ยินดีต้อนรับเข้าสู่ร้านของเรานะคะ ♡').trim();
-    el.setAttribute('data-full-text', fullText);
-    if (mascotTypingTimer) clearInterval(mascotTypingTimer);
-    if (mascotRestartTimer) clearTimeout(mascotRestartTimer);
-    let idx = 0;
-    el.textContent = '';
-    mascotTypingTimer = setInterval(() => {
-      idx++;
-      el.textContent = fullText.slice(0, idx);
-      if (idx >= fullText.length) {
-        clearInterval(mascotTypingTimer);
-        mascotRestartTimer = setTimeout(() => startMascotTypewriter(fullText), 7000);
-      }
-    }, 55);
-  }
-  window.startMascotTypewriter = startMascotTypewriter;
-
-  window.saveMascotMessage = async function() {
-    const msg = (document.getElementById('mascotMessageInput')?.value || '').trim();
-    if (!msg) return showToast('กรอกข้อความมาสคอตก่อนค่ะ');
-    localStorage.setItem('pastelMascotMessage', msg);
-    startMascotTypewriter(msg);
-    if (typeof syncAnnouncementsToCloud === 'function') await syncAnnouncementsToCloud();
-    showToast('บันทึกข้อความมาสคอตแล้วค่ะ ♡');
-  };
-
-  window.toggleMascotMessage = async function() {
-    window.mascotMessageEnabled = !(typeof mascotMessageEnabled !== 'undefined' ? mascotMessageEnabled : true);
-    localStorage.setItem('pastelMascotMessageEnabled', String(window.mascotMessageEnabled));
-    const btn = document.getElementById('mascotMessageToggleBtn');
-    if (btn) btn.textContent = window.mascotMessageEnabled ? 'ซ่อนกล่องข้อความ' : 'แสดงกล่องข้อความ';
-    if (typeof applyTopAnnouncement === 'function') applyTopAnnouncement();
-    if (typeof syncAnnouncementsToCloud === 'function') await syncAnnouncementsToCloud();
-    showToast(window.mascotMessageEnabled ? 'แสดงกล่องข้อความมาสคอตแล้วค่ะ' : 'ซ่อนกล่องข้อความมาสคอตแล้วค่ะ');
-  };
-
-  window.renderSlipNote = function() {
-    const note = (typeof paymentInfo !== 'undefined' && paymentInfo.slipNote) ? paymentInfo.slipNote : 'โอนค่าเว็บ';
-    const lbl = document.getElementById('selectedSlipNoteLabel');
-    const box = document.getElementById('slipNoteBox');
-    if (lbl) lbl.textContent = note;
-    if (box) box.value = note;
-  };
-
-  window.saveAdminPaymentAndSlipFromSettings = async function() {
-    if (typeof paymentInfo === 'undefined') return;
-    paymentInfo.bankName = (document.getElementById('admPayBankInput')?.value || '').trim();
-    paymentInfo.accNo = (document.getElementById('admPayAccNoInput')?.value || '').trim();
-    paymentInfo.accName = (document.getElementById('admPayAccNameInput')?.value || '').trim();
-    paymentInfo.promptPay = (document.getElementById('admPayPromptPayInput')?.value || '').trim();
-    paymentInfo.trueMoney = (document.getElementById('admPayTrueMoneyInput')?.value || '').trim();
-    paymentInfo.trueMoneyName = (document.getElementById('admPayTrueMoneyNameInput')?.value || '').trim();
-    paymentInfo.slipNote = (document.getElementById('slipNoteSettingInput')?.value || '').trim() || 'โอนค่าเว็บ';
-    localStorage.setItem('pastelPaymentInfo', JSON.stringify(paymentInfo));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) {
-      try { await db.collection('settings').doc('payment').set(paymentInfo, { merge: true }); }
-      catch (e) { showToast('บันทึกขึ้นระบบไม่สำเร็จ: ' + e.message); return; }
-    }
-    if (typeof renderPaymentInfo === 'function') renderPaymentInfo();
-    window.renderSlipNote();
-    showToast('บันทึกบัญชีหลักและโน้ตสลิปเรียบร้อย ✨');
-  };
-
-  window.handleQuickQrUpload = async function(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      showToast('กำลังอัปโหลดรูป QR Code... ⏳');
-      const url = await uploadStoreQrFile(file);
-      paymentInfo.customQrUrl = url;
-      localStorage.setItem('pastelPaymentInfo', JSON.stringify(paymentInfo));
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured && !String(url).startsWith('data:')) {
-        await db.collection('settings').doc('payment').set({ customQrUrl: url }, { merge: true });
-      }
-      if (typeof renderPaymentInfo === 'function') renderPaymentInfo();
-      showToast('อัปโหลดรูป QR Code ของร้านเรียบร้อย ✨');
-    } catch (e) {
-      showToast('อัปโหลด QR ไม่สำเร็จ: ' + e.message);
-    } finally {
-      event.target.value = '';
-    }
-  };
-
-  window.downloadStoreQrImage = function() {
-    const url = typeof paymentInfo !== 'undefined' ? paymentInfo.customQrUrl : '';
-    if (!url) return showToast('ยังไม่มีรูป QR Code ของร้านค่ะ');
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'store-qr-code.png';
-    a.target = '_blank';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    showToast('กำลังบันทึกรูป QR Code ลงเครื่องค่ะ 📥');
-  };
-
-  window.downloadLockedQrImage = function() {
-    const canvas = document.getElementById('promptPayQrCanvas');
-    if (!canvas) return;
-    const a = document.createElement('a');
-    a.href = canvas.toDataURL('image/png');
-    a.download = 'promptpay-qr.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    showToast('บันทึก QR PromptPay ลงเครื่องแล้วค่ะ 📥');
-  };
-
-  window.uploadQrThanksMascot = async function(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      showToast('กำลังอัปโหลดมาสคอตใต้ QR... ⏳');
-      const url = await uploadToCloudinary(file, true);
-      brandingInfo.qrThanksMascotUrl = url;
-      localStorage.setItem('pastelBrandingInfo', JSON.stringify(brandingInfo));
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('branding').set({ qrThanksMascotUrl: url }, { merge: true });
-      if (typeof renderBrandingImages === 'function') renderBrandingImages();
-      showToast('อัปโหลดมาสคอตใต้ QR เรียบร้อย ✨');
-    } catch (e) {
-      showToast('อัปโหลดไม่สำเร็จ: ' + e.message);
-    } finally {
-      event.target.value = '';
-    }
-  };
-
-  window.removeQrThanksMascot = async function() {
-    brandingInfo.qrThanksMascotUrl = '';
-    localStorage.setItem('pastelBrandingInfo', JSON.stringify(brandingInfo));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('branding').set({ qrThanksMascotUrl: '' }, { merge: true });
-    if (typeof renderBrandingImages === 'function') renderBrandingImages();
-    showToast('ลบรูปมาสคอตใต้ QR แล้วค่ะ');
-  };
-
-  window.saveQrThanksSettings = async function() {
-    const msg = (document.getElementById('qrThanksMessageInput')?.value || '').trim() || 'ขอบคุณสำหรับค่าขนมน้าคะ ♡';
-    brandingInfo.qrThanksMessage = msg;
-    localStorage.setItem('pastelBrandingInfo', JSON.stringify(brandingInfo));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('branding').set({ qrThanksMessage: msg }, { merge: true });
-    if (typeof renderBrandingImages === 'function') renderBrandingImages();
-    showToast('บันทึกข้อความใต้ QR เรียบร้อย ♡');
-  };
-
-  window.renderShopCategoryPills = function() {
-    const wrap = document.getElementById('shopCatPills');
-    if (!wrap || typeof productCategories === 'undefined') return;
-    const cats = ['ALL', ...productCategories];
-    wrap.innerHTML = cats.map(c => {
-      const label = c === 'ALL' ? 'ทั้งหมด' : c;
-      const active = (typeof currentShopCat !== 'undefined' && currentShopCat === c) ? 'active' : '';
-      return `<button type="button" class="cat-pill ${active}" onclick="filterShopCat(decodeURIComponent('${encodeURIComponent(c)}'), this)">${escapeHtml(label)}</button>`;
-    }).join('');
-  };
-
-  window.refreshProductCategorySelect = function() {
-    const sel = document.getElementById('pCat');
-    if (!sel || typeof productCategories === 'undefined') return;
-    const prev = sel.value;
-    sel.innerHTML = `<option value="">ไม่มีหมวดหมู่</option>` + productCategories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-    if (productCategories.includes(prev)) sel.value = prev;
-  };
-
-  window.renderProductCategoryAdmin = function() {
-    const wrap = document.getElementById('productCategoryAdminList');
-    if (!wrap || typeof productCategories === 'undefined') return;
-    if (!productCategories.length) {
-      wrap.innerHTML = '<div style="font-size:10.5px;color:var(--text-muted);">ยังไม่มีหมวดหมู่สินค้า เพิ่มด้านบนได้เลยค่ะ</div>';
-      return;
-    }
-    wrap.innerHTML = productCategories.map((c, i) => `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--pink-1);border:1px solid var(--pink-soft);border-radius:10px;padding:5px 8px;font-size:11px;">
-        <span style="font-weight:700;color:var(--pink-deep);">${escapeHtml(c)}</span>
-        <div style="display:flex;gap:4px;">
-          <button type="button" class="btn-soft" style="padding:2px 7px;font-size:10px;" onclick="renameProductCategory(${i})">แก้ชื่อ</button>
-          <button type="button" class="btn-soft" style="padding:2px 7px;font-size:10px;" onclick="deleteProductCategory(${i})">ลบ</button>
-        </div>
-      </div>
-    `).join('');
-  };
-
-  async function syncProductCategories() {
-    localStorage.setItem('pastelProductCategories', JSON.stringify(productCategories));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) {
-      try { await db.collection('settings').doc('productCategories').set({ items: productCategories }); } catch (e) {}
-    }
-    window.renderShopCategoryPills();
-    window.renderProductCategoryAdmin();
-    window.refreshProductCategorySelect();
-  }
-
-  window.addProductCategory = async function() {
-    const input = document.getElementById('newProductCategoryInput');
-    const val = (input?.value || '').trim();
-    if (!val) return showToast('พิมพ์ชื่อหมวดหมู่ก่อนค่ะ');
-    if (productCategories.includes(val)) return showToast('มีหมวดหมู่นี้อยู่แล้วค่ะ');
-    productCategories.push(val);
-    if (input) input.value = '';
-    await syncProductCategories();
-    showToast('เพิ่มหมวดหมู่สินค้าแล้ว ✨');
-  };
-
-  window.renameProductCategory = async function(idx) {
-    const oldName = productCategories[idx];
-    if (!oldName) return;
-    const nextName = prompt('แก้ไขชื่อหมวดหมู่', oldName);
-    if (nextName === null || !nextName.trim()) return;
-    const clean = nextName.trim();
-    productCategories[idx] = clean;
-    if (typeof allProducts !== 'undefined') {
-      allProducts.forEach(p => { if (p.category === oldName) p.category = clean; });
-    }
-    await syncProductCategories();
-    if (typeof renderProducts === 'function') renderProducts();
-    showToast('แก้ไขชื่อหมวดหมู่แล้ว ✨');
-  };
-
-  window.deleteProductCategory = async function(idx) {
-    const oldName = productCategories[idx];
-    if (!oldName) return;
-    productCategories.splice(idx, 1);
-    if (typeof currentShopCat !== 'undefined' && currentShopCat === oldName) currentShopCat = 'ALL';
-    if (typeof allProducts !== 'undefined') {
-      allProducts.forEach(p => { if (p.category === oldName) p.category = ''; });
-    }
-    await syncProductCategories();
-    if (typeof renderProducts === 'function') renderProducts();
-    showToast('ลบหมวดหมู่แล้วค่ะ');
-  };
-
-  window.selectContactPlatform = function(platform) {
-    document.querySelectorAll('#contactPlatformChips .contact-preset-chip').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-platform') === platform);
-    });
-    const sel = document.getElementById('newContactPlatformInput');
-    if (sel) sel.value = platform;
-  };
-
-  window.onContactPlatformSelectChange = function(platform) {
-    window.selectContactPlatform(platform);
-  };
-
-  window.addOrUpdateContactChannel = async function() {
-    const platform = document.getElementById('newContactPlatformInput')?.value || 'custom';
-    const label = (document.getElementById('newContactLabelInput')?.value || '').trim();
-    const textVal = (document.getElementById('newContactTextInput')?.value || '').trim();
-    const url = (document.getElementById('newContactUrlInput')?.value || '').trim();
-    if (!textVal && !label) return showToast('กรอกข้อความที่แสดงก่อนค่ะ');
-    contactChannels.push({ platform, label: label || textVal, text: textVal || label, url: url || '#' });
-    if (typeof saveContactChannelsState === 'function') await saveContactChannelsState();
-    else {
-      localStorage.setItem('pastelContactChannels', JSON.stringify(contactChannels));
-      if (typeof renderContactChannels === 'function') renderContactChannels();
-    }
-    if (document.getElementById('newContactLabelInput')) document.getElementById('newContactLabelInput').value = '';
-    if (document.getElementById('newContactTextInput')) document.getElementById('newContactTextInput').value = '';
-    if (document.getElementById('newContactUrlInput')) document.getElementById('newContactUrlInput').value = '';
-    showToast('เพิ่มช่องทางติดต่อแล้ว ✨');
-  };
-
-  window.removeContactChannel = async function(idx) {
-    contactChannels.splice(idx, 1);
-    if (typeof saveContactChannelsState === 'function') await saveContactChannelsState();
-    else {
-      localStorage.setItem('pastelContactChannels', JSON.stringify(contactChannels));
-      if (typeof renderContactChannels === 'function') renderContactChannels();
-    }
-    showToast('ลบช่องทางติดต่อแล้ว');
-  };
-
-  window.applyBrandTitleEffect = function() {
-    const mode = document.getElementById('brandColorMode')?.value || localStorage.getItem('pastelBrandColorMode') || 'theme';
-    const root = document.documentElement;
-    if (mode === 'custom') {
-      const cA = document.getElementById('brandColorA')?.value || localStorage.getItem('pastelBrandColorA') || '#bd929f';
-      const cB = document.getElementById('brandColorB')?.value || localStorage.getItem('pastelBrandColorB') || '#e7a6c5';
-      root.style.setProperty('--brand-effect-a', cA);
-      root.style.setProperty('--brand-effect-b', cB);
-      root.style.setProperty('--brand-effect-c', typeof mixWithWhite === 'function' ? mixWithWhite(cB, 0.45) : cB);
-    } else {
-      root.style.setProperty('--brand-effect-a', 'var(--pink-deep)');
-      root.style.setProperty('--brand-effect-b', 'var(--pink-accent)');
-      root.style.setProperty('--brand-effect-c', 'var(--pink-soft)');
-    }
-  };
-
-  window.saveBrandTitleEffect = async function() {
-    const mode = document.getElementById('brandColorMode')?.value || 'theme';
-    const cA = document.getElementById('brandColorA')?.value || '#bd929f';
-    const cB = document.getElementById('brandColorB')?.value || '#e7a6c5';
-    localStorage.setItem('pastelBrandColorMode', mode);
-    localStorage.setItem('pastelBrandColorA', cA);
-    localStorage.setItem('pastelBrandColorB', cB);
-    window.applyBrandTitleEffect();
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) {
-      try { await db.collection('settings').doc('brandEffect').set({ mode, cA, cB }); } catch (e) {}
-    }
-    showToast('บันทึกสีชื่อร้านแล้ว ✨');
-  };
-
-  window.renderExtraBranding = function() {
-    if (typeof extraBranding === 'undefined') return;
-    const shopImg = document.getElementById('shopBannerImg');
-    if (shopImg && extraBranding.shopBannerUrl) shopImg.src = extraBranding.shopBannerUrl;
-    const pointWrap = document.getElementById('pointBannerWrap');
-    const pointImg = document.getElementById('pointBannerImg');
-    if (pointWrap && pointImg) {
-      if (extraBranding.pointBannerUrl) {
-        pointImg.src = extraBranding.pointBannerUrl;
-        pointWrap.style.display = 'block';
-      } else {
-        pointWrap.style.display = 'none';
-      }
-    }
-  };
-
-  window.updateExtraBanner = async function(event, kind) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      showToast('กำลังอัปโหลดแบนเนอร์... ⏳');
-      const url = await uploadToCloudinary(file);
-      if (kind === 'shop') extraBranding.shopBannerUrl = url;
-      if (kind === 'point') extraBranding.pointBannerUrl = url;
-      localStorage.setItem('pastelExtraBranding', JSON.stringify(extraBranding));
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('extraBranding').set(extraBranding, { merge: true });
-      window.renderExtraBranding();
-      showToast('อัปเดตแบนเนอร์เรียบร้อย ✨');
-    } catch (e) {
-      showToast('อัปโหลดไม่สำเร็จ: ' + e.message);
-    } finally {
-      event.target.value = '';
-    }
-  };
-
-  let uiButtonBackgrounds = {};
-  window.applyUIButtonBackgrounds = function() {
-    Object.entries(uiButtonBackgrounds).forEach(([id, cfg]) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (cfg && cfg.url) {
-        el.classList.add('ui-bg-custom');
-        el.style.setProperty('--ui-bg-image', `url("${cfg.url}")`);
-        el.style.setProperty('--ui-bg-wash', String((cfg.wash ?? 35) / 100));
-      } else {
-        el.classList.remove('ui-bg-custom');
-        el.style.removeProperty('--ui-bg-image');
-        el.style.removeProperty('--ui-bg-wash');
-      }
-    });
-  };
-
-  window.uploadUIButtonBackground = async function(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const targetId = document.getElementById('uiBgTarget')?.value || 'brandHeaderBar';
-    const wash = Number(document.getElementById('uiButtonBgOpacity')?.value || 35);
-    try {
-      showToast('กำลังอัปโหลดพื้นหลังแถบ... ⏳');
-      const url = await uploadToCloudinary(file);
-      uiButtonBackgrounds[targetId] = { url, wash };
-      localStorage.setItem('pastelUIButtonBackgrounds', JSON.stringify(uiButtonBackgrounds));
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('uiButtonBackgrounds').set(uiButtonBackgrounds);
-      window.applyUIButtonBackgrounds();
-      showToast('เปลี่ยนพื้นหลังเรียบร้อย ✨');
-    } catch (e) {
-      showToast('อัปโหลดไม่สำเร็จ: ' + e.message);
-    } finally {
-      event.target.value = '';
-    }
-  };
-
-  window.previewUIButtonOpacity = function(val) {
-    const targetId = document.getElementById('uiBgTarget')?.value || 'brandHeaderBar';
-    const el = document.getElementById(targetId);
-    if (el) el.style.setProperty('--ui-bg-wash', String(Number(val) / 100));
-  };
-
-  window.saveUIButtonOpacity = async function() {
-    const targetId = document.getElementById('uiBgTarget')?.value || 'brandHeaderBar';
-    const wash = Number(document.getElementById('uiButtonBgOpacity')?.value || 35);
-    if (uiButtonBackgrounds[targetId]) {
-      uiButtonBackgrounds[targetId].wash = wash;
-      localStorage.setItem('pastelUIButtonBackgrounds', JSON.stringify(uiButtonBackgrounds));
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('uiButtonBackgrounds').set(uiButtonBackgrounds);
-    }
-    showToast('บันทึกความจางพื้นหลังแล้ว ✨');
-  };
-
-  window.clearUIButtonBackground = async function() {
-    const targetId = document.getElementById('uiBgTarget')?.value || 'brandHeaderBar';
-    delete uiButtonBackgrounds[targetId];
-    localStorage.setItem('pastelUIButtonBackgrounds', JSON.stringify(uiButtonBackgrounds));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('uiButtonBackgrounds').set(uiButtonBackgrounds);
-    window.applyUIButtonBackgrounds();
-    showToast('ลบพื้นหลังปุ่มนี้แล้วค่ะ');
-  };
-
-  let siteBackgroundConfig = { url: '', wash: 35 };
-  window.applySiteBackground = function() {
-    const root = document.documentElement;
-    if (siteBackgroundConfig.url) {
-      root.style.setProperty('--site-bg-image', `url("${siteBackgroundConfig.url}")`);
-      root.style.setProperty('--site-bg-wash', String((siteBackgroundConfig.wash ?? 35) / 100));
-    } else {
-      root.style.removeProperty('--site-bg-image');
-      root.style.removeProperty('--site-bg-wash');
-    }
-    const lbl = document.getElementById('siteBackgroundOpacityLabel');
-    if (lbl) lbl.textContent = (siteBackgroundConfig.wash ?? 35) + '%';
-    const slider = document.getElementById('siteBackgroundOpacity');
-    if (slider) slider.value = siteBackgroundConfig.wash ?? 35;
-  };
-
-  window.uploadSiteBackground = async function(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      showToast('กำลังอัปโหลดภาพพื้นหลังเว็บไซต์... ⏳');
-      const url = await uploadToCloudinary(file);
-      siteBackgroundConfig.url = url;
-      localStorage.setItem('pastelSiteBackground', JSON.stringify(siteBackgroundConfig));
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('siteBackground').set(siteBackgroundConfig);
-      window.applySiteBackground();
-      showToast('อัปโหลดภาพพื้นหลังเว็บไซต์แล้ว ✨');
-    } catch (e) {
-      showToast('อัปโหลดไม่สำเร็จ: ' + e.message);
-    } finally {
-      event.target.value = '';
-    }
-  };
-
-  window.previewSiteBackgroundOpacity = function(val) {
-    siteBackgroundConfig.wash = Number(val);
-    window.applySiteBackground();
-  };
-
-  window.saveSiteBackgroundOpacity = async function() {
-    localStorage.setItem('pastelSiteBackground', JSON.stringify(siteBackgroundConfig));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('siteBackground').set(siteBackgroundConfig);
-    showToast('บันทึกความจางพื้นหลังเว็บไซต์แล้ว ✨');
-  };
-
-  window.clearSiteBackground = async function() {
-    siteBackgroundConfig = { url: '', wash: 35 };
-    localStorage.setItem('pastelSiteBackground', JSON.stringify(siteBackgroundConfig));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) await db.collection('settings').doc('siteBackground').set(siteBackgroundConfig);
-    window.applySiteBackground();
-    showToast('ลบภาพพื้นหลังเว็บไซต์แล้วค่ะ');
-  };
-
-  window.saveCustomerPoints = async function() {
-    const orig = (document.getElementById('pointCustomerOriginalName')?.value || '').trim();
-    const name = (document.getElementById('pointCustomerName')?.value || '').trim();
-    const contact = (document.getElementById('pointCustomerContact')?.value || '').trim();
-    const points = Math.max(0, Number(document.getElementById('pointCustomerValue')?.value || 0));
-    const maxPoints = Math.max(1, Number(document.getElementById('pointCustomerMax')?.value || 10));
-    if (!name) return showToast('กรอกชื่อลูกค้าก่อนค่ะ');
-
-    const cardImageUrl = (typeof pointEditingCardUrl !== 'undefined' && pointEditingCardUrl) ? pointEditingCardUrl : '';
-    const record = { name, contact, points, maxPoints, cardImageUrl };
-    const idx = pointRecords.findIndex(r => String(r.name) === String(orig || name));
-    if (idx >= 0) pointRecords[idx] = record;
-    else pointRecords.unshift(record);
-
-    localStorage.setItem('pastelPointRecords', JSON.stringify(pointRecords));
-    if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) {
-      const docId = encodeURIComponent(String(name).toLowerCase());
-      await db.collection('loyaltyPoints').doc(docId).set(record);
-    }
-    document.getElementById('pointCustomerOriginalName').value = '';
-    document.getElementById('pointCustomerName').value = '';
-    document.getElementById('pointCustomerContact').value = '';
-    document.getElementById('pointCustomerValue').value = '';
-    if (typeof pointEditingCardUrl !== 'undefined') pointEditingCardUrl = '';
-    const input = document.getElementById('pointCustomerCardInput');
-    if (input) input.value = '';
-    if (typeof previewPointCardFile === 'function') previewPointCardFile(input);
-    if (typeof renderPointAdminList === 'function') renderPointAdminList();
-    showToast('บันทึกแต้มสะสมเรียบร้อยแล้วค่ะ ♡');
-  };
-
-  window.togglePaymentCheckout = function() {
-    const mode = document.querySelector('input[name="checkoutMode"]:checked')?.value || 'copy';
-    const box = document.getElementById('paymentCheckoutFields');
-    if (box) box.style.display = mode === 'pay' ? 'block' : 'none';
-  };
-
-  window.openExistingPaymentPage = function() {
-    sessionStorage.setItem('pastelReturnToCheckout', 'true');
-    if (typeof openFullPage === 'function') openFullPage('pagePayment', 'dockPayment');
-    showToast('ชำระเงินแล้วกดกลับมาที่แท็บ "สินค้า" เพื่อแนบสลิปนะคะ ♡');
-  };
-
-  function generateOrderLookupToken() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let out = 'TK-';
-    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    return out;
-  }
-
-  window.submitShopOrder = async function() {
-    const mode = document.querySelector('input[name="checkoutMode"]:checked')?.value || 'copy';
-    if (!cartItems.length) return showToast('กรุณาเลือกสินค้าลงตะกร้าก่อนน้าคะ');
-    const custName = document.getElementById('orderCustName').value.trim();
-    const contact = document.getElementById('orderContact').value.trim();
-    const note = document.getElementById('orderNote').value.trim();
-    if (!custName || !contact) return showToast('กรอกชื่อและช่องทางติดต่อก่อนน้าคะ');
-
-    if (mode === 'copy') {
-      const storeName = document.querySelector('.brand-title')?.textContent?.trim() || 'YourStore';
-      const total = cartItems.reduce((sum, i) => sum + i.priceNum * i.qty, 0);
-      const lines = cartItems.map((i, n) => `${n + 1}. ${i.name} x${i.qty} (${(i.priceNum * i.qty).toLocaleString()}.-)`).join('\n');
-      const receiptText = `✿ รายการสอบถาม / สั่งซื้อ — ${storeName} ✿\nชื่อผู้สั่งซื้อ: ${custName}\nช่องทางติดต่อ: ${contact}\n--------------------------------\nรายการสินค้า:\n${lines}\n--------------------------------\nยอดรวมโดยประมาณ: ${total.toLocaleString()}.- บาท\nรายละเอียดเพิ่มเติม: ${note || '-'}\n(คัดลอกเพื่อพูดคุยกับทางร้าน)`;
-      document.getElementById('receiptPlainText').textContent = receiptText;
-      document.getElementById('generatedReceiptArea').style.display = 'block';
-      showToast('สร้างข้อความออเดอร์แล้ว กดคัดลอกส่งให้ร้านได้เลยค่ะ ♡');
-      return;
-    }
-
-    const slipInput = document.getElementById('orderSlipInput');
-    if (!slipInput?.files?.[0]) return showToast('กรุณาแนบสลิปการโอนเงินก่อนยืนยันออเดอร์ค่ะ');
-
-    const btn = document.querySelector('#shopCartCheckoutPanel button[onclick="submitShopOrder()"]');
-    if (btn) { btn.disabled = true; btn.textContent = 'กำลังอัปโหลดสลิปและส่งออเดอร์... ⏳'; }
-
-    try {
-      const slipUrl = await uploadToCloudinary(slipInput.files[0]);
-      const orderNo = 'ORD-' + Date.now().toString().slice(-8);
-      const lookupToken = generateOrderLookupToken();
-      const items = cartItems.map(i => {
-        const p = (typeof allProducts !== 'undefined' ? allProducts.find(x => x.id === i.id) : null) || {};
-        return {
-          id: i.id,
-          name: i.name,
-          priceNum: Number(i.priceNum),
-          qty: Number(i.qty),
-          deliveryMode: p.deliveryMode || 'manual',
-          deliveredCode: ''
-        };
-      });
-      const total = items.reduce((sum, i) => sum + i.priceNum * i.qty, 0);
-      const order = {
-        orderNo,
-        lookupToken,
-        customerName: custName,
-        contact,
-        note,
-        items,
-        total,
-        slipUrl,
-        status: 'รอตรวจสอบสลิป',
-        createdAt: (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) ? firebase.firestore.FieldValue.serverTimestamp() : Date.now()
-      };
-
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) {
-        const orderRef = db.collection('orders').doc(lookupToken);
-        await db.runTransaction(async tx => {
-          const updates = [];
-          for (const item of items) {
-            const ref = db.collection('products').doc(item.id);
-            const snap = await tx.get(ref);
-            if (!snap.exists) throw new Error(`ไม่พบสินค้า ${item.name}`);
-            const pData = snap.data();
-            if (pData.trackStock) {
-              if (pData.deliveryMode === 'auto' && Array.isArray(pData.stockCodes)) {
-                const codes = pData.stockCodes.map(c => ({ ...c }));
-                let needed = item.qty;
-                const assigned = [];
-                for (const c of codes) {
-                  if ((c.status || 'available') === 'available' && needed > 0) {
-                    c.status = 'reserved';
-                    c.orderNo = orderNo;
-                    assigned.push(c.code);
-                    needed--;
-                  }
-                }
-                if (needed > 0) throw new Error(`รหัสสินค้า ${item.name} ไม่เพียงพอ`);
-                item.deliveredCode = assigned.join('\n');
-                const remain = codes.filter(c => (c.status || 'available') === 'available').length;
-                updates.push({ ref, data: { stockCodes: codes, stock: remain } });
-              } else {
-                const current = Number(pData.stock || 0);
-                if (current < item.qty) throw new Error(`${item.name} เหลือเพียง ${current} ชิ้น`);
-                updates.push({ ref, data: { stock: current - item.qty } });
-              }
-            }
-          }
-          updates.forEach(u => tx.update(u.ref, u.data));
-          tx.set(orderRef, order);
-        });
-      } else {
-        const localOrders = JSON.parse(localStorage.getItem('pastelLocalOrders') || '[]');
-        localOrders.unshift({ ...order, id: lookupToken });
-        localStorage.setItem('pastelLocalOrders', JSON.stringify(localOrders));
-        items.forEach(i => {
-          const p = typeof allProducts !== 'undefined' ? allProducts.find(x => x.id === i.id) : null;
-          if (p?.trackStock) p.stock = Math.max(0, Number(p.stock || 0) - i.qty);
-        });
-        if (typeof saveLocalProducts === 'function') saveLocalProducts();
-        if (typeof renderProducts === 'function') renderProducts();
-      }
-
-      const storeName = document.querySelector('.brand-title')?.textContent?.trim() || 'YourStore';
-      const lines = items.map((i, n) => `${n + 1}. ${i.name} x${i.qty} (${(i.priceNum * i.qty).toLocaleString()}.-)`).join('\n');
-      const receiptText = `✿ ใบสรุปรายการสั่งซื้อ — ${storeName} ✿\nเลขที่ออเดอร์: ${orderNo}\nรหัสตรวจสอบส่วนตัว: ${lookupToken}\n(โปรดเก็บรหัสนี้ไว้ใช้เช็กสถานะและรับสินค้าค่ะ)\nชื่อผู้สั่งซื้อ: ${custName}\nช่องทางติดต่อ: ${contact}\n--------------------------------\nรายการสินค้า:\n${lines}\n--------------------------------\nยอดรวมสุทธิ: ${total.toLocaleString()}.- บาท\nรายละเอียดเพิ่มเติม: ${note || '-'}\nสถานะ: รอตรวจสอบสลิป\nขอบคุณที่สั่งซื้อค่ะ ♡`;
-
-      document.getElementById('receiptPlainText').textContent = receiptText;
-      document.getElementById('generatedReceiptArea').style.display = 'block';
-      cartItems = [];
-      if (typeof persistCart === 'function') persistCart();
-      if (typeof renderCartBadge === 'function') renderCartBadge();
-      if (typeof renderCartItems === 'function') renderCartItems();
-      if (slipInput) slipInput.value = '';
-      showToast('ส่งออเดอร์และสลิปเข้าระบบเรียบร้อยแล้วค่ะ ♡');
-    } catch (e) {
-      showToast('ส่งออเดอร์ไม่สำเร็จ: ' + (e.message || 'ลองใหม่อีกครั้งค่ะ'));
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'ยืนยันรายการสั่งซื้อ'; }
-    }
-  };
-
-  window.lookupCustomerOrder = async function() {
-    const orderNo = (document.getElementById('lookupOrderNo')?.value || '').trim().toUpperCase();
-    const contact = (document.getElementById('lookupOrderContact')?.value || '').trim().toLowerCase();
-    const token = (document.getElementById('lookupOrderToken')?.value || '').trim().toUpperCase();
-    const resultEl = document.getElementById('customerOrderResult');
-    if (!orderNo || !token) return showToast('กรอกเลขที่ออเดอร์และรหัสตรวจสอบส่วนตัวก่อนค่ะ');
-
-    resultEl.innerHTML = 'กำลังค้นหาข้อมูลออเดอร์... ⏳';
-    try {
-      let found = null;
-      if (typeof isFirebaseConfigured !== 'undefined' && isFirebaseConfigured) {
-        const doc = await db.collection('orders').doc(token).get();
-        if (doc.exists) found = { id: doc.id, ...doc.data() };
-      } else {
-        const list = JSON.parse(localStorage.getItem('pastelLocalOrders') || '[]');
-        found = list.find(x => String(x.lookupToken || x.id).toUpperCase() === token);
-      }
-
-      if (!found || String(found.orderNo || '').toUpperCase() !== orderNo || (contact && !String(found.contact || '').toLowerCase().includes(contact))) {
-        resultEl.innerHTML = '<div style="padding:10px;background:#fff;border-radius:12px;color:var(--pink-deep);">ไม่พบออเดอร์ที่ตรงกับข้อมูล กรุณาตรวจสอบอีกครั้งค่ะ</div>';
-        return;
-      }
-
-      const isPaid = ['ชำระแล้ว', 'กำลังดำเนินการ', 'เสร็จแล้ว'].includes(found.status);
-      const itemsHtml = (found.items || []).map(it => {
-        const codeBox = (isPaid && it.deliveredCode)
-          ? `<div style="margin-top:4px;padding:6px 8px;background:var(--pink-1);border:1px dashed var(--pink-accent);border-radius:8px;font-weight:700;color:var(--pink-deep);white-space:pre-wrap;">รหัส/ลิงก์ของคุณ:\n${escapeHtml(it.deliveredCode)}</div>`
-          : (it.deliveryMode === 'auto' ? '<div style="font-size:10px;color:var(--text-muted);">รหัสสินค้าจะแสดงอัตโนมัติเมื่อแอดมินยืนยันยอดชำระแล้วค่ะ</div>' : '');
-        return `<div style="margin-bottom:6px;">• <b>${escapeHtml(it.name)}</b> x${it.qty}${codeBox}</div>`;
-      }).join('');
-
-      resultEl.innerHTML = `
-        <div style="background:#fff;border:1.5px solid var(--pink-soft);border-radius:14px;padding:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="color:var(--pink-deep);">${escapeHtml(found.orderNo)}</strong>
-            <span class="status-badge st-doing">${escapeHtml(found.status || 'รอตรวจสอบ')}</span>
-          </div>
-          <div>ผู้สั่งซื้อ: <b>${escapeHtml(found.customerName || '-')}</b></div>
-          <div style="margin:6px 0;">${itemsHtml}</div>
-          ${found.adminReply ? `<div style="padding:7px;background:var(--pink-1);border-radius:9px;color:var(--pink-deep);"><b>ข้อความจากร้าน:</b> ${escapeHtml(found.adminReply)}</div>` : ''}
-        </div>
-      `;
-    } catch (e) {
-      resultEl.innerHTML = `<div style="color:var(--pink-deep);">เกิดข้อผิดพลาด: ${escapeHtml(e.message)}</div>`;
-    }
-  };
-
-  function ensureOrdersManagerModal() {
-    if (document.getElementById('ordersManagerModal')) return;
-    const modal = document.createElement('div');
-    modal.id = 'ordersManagerModal';
-    modal.className = 'modal-overlay';
-    modal.onclick = (e) => closeModal(e, 'ordersManagerModal');
-    modal.innerHTML = `
-      <div class="modal-box" style="max-width:410px;" onclick="event.stopPropagation()">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <strong style="color:var(--pink-deep);font-size:15px;">🧾 จัดการรายการสั่งซื้อทั้งหมด</strong>
-          <button onclick="hideModal('ordersManagerModal')" style="background:none;border:none;font-size:16px;color:var(--text-muted);cursor:pointer;">✕</button>
-        </div>
-        <div id="ordersList" style="max-height:65vh;overflow-y:auto;"></div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-  }
-
-  window.openOrdersManager = function() {
-    ensureOrdersManagerModal();
-    if (typeof openOrdersManagerBase === 'function') openOrdersManagerBase();
-  };
-
-  window.updateAdminOrderBadge = function(orders) {
-    const badge = document.getElementById('adminOrderCount');
-    if (!badge) return;
-    const pending = (orders || []).filter(o => (o.status || '').includes('รอ')).length;
-    badge.textContent = pending;
-    badge.hidden = pending <= 0;
-  };
-
-  window.addEventListener('DOMContentLoaded', () => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('pastelExtraBranding') || '{}');
-      if (typeof extraBranding !== 'undefined') extraBranding = { ...extraBranding, ...saved };
-    } catch (e) {}
-    window.renderExtraBranding();
-
-    try {
-      uiButtonBackgrounds = JSON.parse(localStorage.getItem('pastelUIButtonBackgrounds') || '{}') || {};
-      window.applyUIButtonBackgrounds();
-    } catch (e) {}
-
-    try {
-      siteBackgroundConfig = JSON.parse(localStorage.getItem('pastelSiteBackground') || '{}') || { url: '', wash: 35 };
-      window.applySiteBackground();
-    } catch (e) {}
-
-    window.applyBrandTitleEffect();
-    window.renderSlipNote();
-    window.renderShopCategoryPills();
-    window.refreshProductCategorySelect();
-    window.renderProductCategoryAdmin();
-    startMascotTypewriter();
-  });
-})();
-</script>
 </body>
 </html>
