@@ -1703,7 +1703,7 @@
   .point-banner-wrap,.shop-banner-wrap { width:100%; border:2px solid #fff; border-radius:20px; overflow:hidden; box-shadow:var(--shadow-cute); background:rgba(255,255,255,.6); line-height:0; }
   .point-banner-wrap img { width:100%; height:150px; object-fit:cover; display:block; }
   .shop-banner-wrap img { width:100%; height:155px; object-fit:cover; display:block; }
-  .point-admin-tools { display:none; padding:12px; border:1px dashed var(--pink-soft); border-radius:16px; background:#fff9fc; }
+  .point-admin-tools { display:none; padding:12px; border:1px dashed var(--pink-soft); border-radius:16px; background:var(--theme-card-tint, var(--pink-1)); }
   .point-admin-tools.visible { display:block; }
   .point-record-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; margin-top:6px; background:#fff; border:1px solid var(--pink-soft); border-radius:12px; font-size:11px; }
 
@@ -2456,13 +2456,13 @@
       transform: translate(calc(-50% + var(--sc-x, 0px)), calc(-50% + var(--sc-y, -26px))) scale(1.02) rotate(var(--sc-rot, 20deg));
     }
   }
-  .cart-flyer{position:fixed;z-index:3000;pointer-events:none;font-size:25px;transform:translate(-50%,-50%);animation:cartFly .72s cubic-bezier(.2,.75,.25,1) forwards;filter:drop-shadow(0 4px 5px #c95d9640)}
+  .cart-flyer{position:fixed;z-index:3000;pointer-events:none;font-size:25px;transform:translate(-50%,-50%);animation:cartFly .72s cubic-bezier(.2,.75,.25,1) forwards;filter:drop-shadow(0 4px 5px color-mix(in srgb, var(--pink-deep) 25%, transparent))}
   @keyframes cartFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}65%{opacity:1;transform:translate(calc(-50% + var(--fly-x)*.78),calc(-50% + var(--fly-y)*.78 - 35px)) scale(.75) rotate(18deg)}100%{opacity:0;transform:translate(calc(-50% + var(--fly-x)),calc(-50% + var(--fly-y))) scale(.2) rotate(35deg)}}
   .cart-bounce{animation:cartBounce .42s ease}
   @keyframes cartBounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-5px) scale(1.08)}70%{transform:translateY(1px) scale(.96)}}
   .btn-add-cart:disabled{opacity:.45;cursor:not-allowed}
 
-  .new-order-toast{position:fixed;z-index:99999;top:16px;left:50%;transform:translate(-50%,-18px) scale(.92);opacity:0;pointer-events:none;background:linear-gradient(135deg,#fff,#fff0f7);border:1.5px solid var(--pink-accent);box-shadow:0 12px 35px rgba(201,105,157,.25);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:10px;max-width:min(92vw,390px);color:var(--pink-deep);font-size:12px;font-weight:800}
+  .new-order-toast{position:fixed;z-index:99999;top:16px;left:50%;transform:translate(-50%,-18px) scale(.92);opacity:0;pointer-events:none;background:linear-gradient(135deg,#fff,var(--pink-1));border:1.5px solid var(--pink-accent);box-shadow:0 12px 35px rgba(201,105,157,.25);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:10px;max-width:min(92vw,390px);color:var(--pink-deep);font-size:12px;font-weight:800}
   .new-order-toast.show{animation:newOrderPop .55s cubic-bezier(.2,.9,.2,1) forwards}
   .new-order-toast .bell{font-size:24px;animation:bellRing .8s ease-in-out 2}
   @keyframes newOrderPop{0%{opacity:0;transform:translate(-50%,-18px) scale(.92)}70%{opacity:1;transform:translate(-50%,5px) scale(1.03)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
@@ -2473,16 +2473,12 @@
   .point-card-preview-img{display:block;max-width:100%;max-height:170px;object-fit:contain;margin:7px auto;border-radius:12px;border:1px solid var(--pink-soft)}
 
   /* Unified popup editors */
-  .editor-modal-card{width:min(94vw,430px);max-height:86vh;overflow:auto;background:#fff;border:1.5px solid var(--pink-soft);border-radius:22px;padding:18px;box-shadow:0 18px 55px rgba(190,90,145,.22);}
+  .editor-modal-card{width:min(94vw,430px);max-height:86vh;overflow:auto;background:#fff;border:1.5px solid var(--pink-soft);border-radius:22px;padding:18px;box-shadow:0 18px 55px color-mix(in srgb,var(--pink-deep) 22%,transparent);}
   .editor-modal-card .editor-title{font-size:15px;font-weight:800;color:var(--pink-deep);margin:0;}
   .editor-modal-card .input-box{margin-top:7px;}
 
   /* Tienna-inspired pink button theme */
   :root {
-    --pink-accent: #f0a8ca;
-    --pink-deep: #d96fA7;
-    --pink-soft: #f7d6e7;
-    --pink-1: #fff7fb;
     --shadow-hover: 0 10px 28px color-mix(in srgb, var(--pink-deep) 25%, transparent);
     --shadow-pressed: 0 3px 10px color-mix(in srgb, var(--pink-deep) 18%, transparent);
   }
@@ -2491,7 +2487,7 @@
   .btn-add-cart,
   .btn-open-review,
   .cat-pill.active {
-    background: linear-gradient(135deg, #f3b9d5 0%, #e995bf 52%, #d978a9 100%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--pink-accent) 72%, #fff) 0%, var(--pink-accent) 52%, var(--pink-deep) 100%);
     color: #fff;
     border-color: transparent;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.48),
@@ -2506,7 +2502,7 @@
   .quick-filter-btn,
   .preset-note-btn,
   .contact-link {
-    background: linear-gradient(135deg, #fffafd 0%, #fff0f7 100%);
+    background: linear-gradient(135deg, #fff 0%, var(--pink-1) 100%);
     color: var(--pink-deep);
     border: 1.5px solid var(--pink-soft);
     box-shadow: 0 2px 8px color-mix(in srgb, var(--pink-deep) 8%, transparent);
@@ -2564,8 +2560,8 @@
   .cat-pill:not(.active):hover,
   .page-btn:hover,
   .contact-link:hover {
-    background: #fbe1ee;
-    color: #c95d96;
+    background: var(--pink-2);
+    color: var(--pink-deep);
   }
 
   .btn-pink:disabled,
@@ -2622,6 +2618,58 @@
 .order-inline-editor:not([hidden]){display:block!important}
 
 .admin-order-count{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin-left:5px;border-radius:999px;background:#e53965;color:#fff;font-size:10px;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(180,30,70,.25);vertical-align:middle;}
+
+  /* Theme-linked pastel surfaces: pink-tinted cards follow the selected theme. */
+  :root {
+    --theme-card-tint: color-mix(in srgb, var(--pink-1) 78%, #ffffff);
+    --theme-card-tint-strong: color-mix(in srgb, var(--pink-2) 62%, #ffffff);
+    --theme-card-border: color-mix(in srgb, var(--pink-accent) 34%, #ffffff);
+  }
+  .tab-btn.active, .quick-filter-btn.active, .theme-preset-wrap,
+  .point-admin-tools, .order-group-title, .new-order-toast,
+  .queue-meta-chip, .review-product-type, .point-customer-card,
+  .point-record-row, .qr-thanks-area {
+    background: var(--theme-card-tint) !important;
+    border-color: var(--theme-card-border) !important;
+    color: var(--pink-deep);
+  }
+  .tab-btn.active, .quick-filter-btn.active {
+    box-shadow: 0 5px 16px color-mix(in srgb, var(--pink-accent) 14%, transparent);
+  }
+  .new-order-toast { background: linear-gradient(135deg, #fff, var(--theme-card-tint)) !important; }
+  [style*="#fff0f7"], [style*="#fff9fc"], [style*="#fff8fb"],
+  [style*="#fff7fb"], [style*="#fff5fa"], [style*="#ffeaf3"] {
+    background-color: var(--theme-card-tint) !important;
+    border-color: var(--theme-card-border);
+  }
+
+  /* THEME-SYNC 2: ปุ่ม/ชิป/การ์ดที่เคยติดสีชมพูตายตัว ให้เปลี่ยนตามธีม */
+  .quick-filter-btn, .cat-pill:not(.active), .preset-note-btn {
+    background: linear-gradient(135deg, #fff 0%, var(--pink-1) 100%) !important;
+    border-color: var(--pink-soft) !important;
+    color: var(--pink-deep) !important;
+  }
+  .quick-filter-btn.active {
+    background: var(--pink-2) !important;
+    border-color: var(--pink-accent) !important;
+    color: var(--pink-deep) !important;
+  }
+  .quick-filter-btn:hover, .cat-pill:not(.active):hover, .preset-note-btn:hover {
+    background: var(--pink-2) !important;
+    border-color: var(--pink-accent) !important;
+  }
+  .quick-filter-bar, .point-admin-tools, .point-customer-card, .point-record-row,
+  .qr-thanks-area, .editor-modal-card, .new-order-toast {
+    border-color: var(--pink-soft) !important;
+  }
+  .point-admin-tools, .qr-thanks-area, .point-customer-card {
+    background: color-mix(in srgb, var(--pink-1) 70%, #fff) !important;
+  }
+  .point-admin-tools input, .point-admin-tools .input-box,
+  .point-admin-tools button:not(.btn-pink) {
+    border-color: var(--pink-soft);
+  }
+
 </style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -3880,6 +3928,12 @@
   function initDataListeners() {
     startOrbitLoader();
 
+    const cachedStoreName = localStorage.getItem('pastelStoreName');
+    if (cachedStoreName) {
+      const title = document.querySelector('.brand-title');
+      if (title) title.textContent = cachedStoreName;
+    }
+
     const savedPay = localStorage.getItem('pastelPaymentInfo');
     if (savedPay) {
       try { paymentInfo = { ...paymentInfo, ...JSON.parse(savedPay) }; } catch(e) {}
@@ -3947,6 +4001,44 @@
       if (activeAlbumId) openAlbumDetail(activeAlbumId);
       markSectionLoaded('albums');
     }, () => markSectionLoaded('albums'));
+    db.collection('settings').doc('store').onSnapshot(doc => {
+      if (doc.exists && typeof doc.data().name === 'string' && doc.data().name.trim()) {
+        const name = doc.data().name.trim();
+        localStorage.setItem('pastelStoreName', name);
+        const title = document.querySelector('.brand-title');
+        if (title) title.textContent = name;
+        const input = document.getElementById('storeNameInput');
+        if (input && document.activeElement !== input) input.value = name;
+      }
+    });
+    db.collection('settings').doc('theme').onSnapshot(doc => {
+      if (!doc.exists) return;
+      const data = doc.data() || {};
+      applyingCloudSettings = true;
+      try {
+        if (data.mode === 'duo' && data.duoColorState?.color1) {
+          applyDuoThemeConfig(data.duoColorState.color1, data.duoColorState.color2 || data.duoColorState.color1,
+            data.duoColorState.mixMode || 'both', data.duoColorState.primaryChoice || 'c1');
+        } else if (data.accent) {
+          localStorage.removeItem('pastelDuoColorState');
+          applyThemeFromAccent(data.accent, data.secondary || '');
+        }
+      } finally { applyingCloudSettings = false; }
+    });
+    db.collection('settings').doc('brandEffect').onSnapshot(doc => {
+      if (!doc.exists) return;
+      const data = doc.data() || {};
+      localStorage.setItem('pastelBrandEffect', JSON.stringify({
+        mode: data.mode || 'theme', a: data.a || '#bd929f', b: data.b || '#e7a6c5'
+      }));
+      const modeInput = document.getElementById('brandColorMode');
+      const aInput = document.getElementById('brandColorA');
+      const bInput = document.getElementById('brandColorB');
+      if (modeInput) modeInput.value = data.mode || 'theme';
+      if (aInput) aInput.value = data.a || '#bd929f';
+      if (bInput) bInput.value = data.b || '#e7a6c5';
+      applyBrandTitleEffect();
+    });
     db.collection('settings').doc('payment').onSnapshot(doc => {
       if (doc.exists) {
         paymentInfo = { ...paymentInfo, ...doc.data() };
@@ -3969,6 +4061,8 @@
       if(doc.exists){const d=doc.data();if(d.top){localStorage.setItem('pastelTopAnnouncement',JSON.stringify(d.top));}if(typeof d.topEnabled==='boolean'){topAnnouncementEnabled=d.topEnabled;localStorage.setItem('pastelTopAnnouncementEnabled',String(d.topEnabled));}if(d.home){localStorage.setItem('pastelHomeAnnouncement',d.home);const e=document.getElementById('marqueeTrackText');if(e)e.textContent=d.home;}if(typeof d.homeEnabled==='boolean'){homeAnnouncementEnabled=d.homeEnabled;localStorage.setItem('pastelHomeAnnouncementEnabled',String(d.homeEnabled));}if(d.mascot){localStorage.setItem('pastelMascotMessage',d.mascot);startMascotTypewriter(d.mascot);}if(typeof d.mascotEnabled==='boolean'){mascotMessageEnabled=d.mascotEnabled;localStorage.setItem('pastelMascotMessageEnabled',String(d.mascotEnabled));}applyTopAnnouncement();}
     });
     db.collection('loyaltyPoints').onSnapshot(snap=>{pointRecords=snap.docs.map(d=>d.data());localStorage.setItem('pastelPointRecords',JSON.stringify(pointRecords));renderPointAdminList();});
+    // เปิดการซิงก์หลังจากลงทะเบียนตัวอ่านข้อมูลจาก Cloud แล้วเท่านั้น
+    siteSettingsReady = true;
   }
 
   function openFullPage(pageId, dockId) {
@@ -4415,7 +4509,7 @@
           </div>
           <div>
             <div class="product-price">${Number(p.priceNum || 0).toLocaleString()}.-</div>
-            ${p.trackStock ? `<div style="font-size:9.5px;color:${getProductAvailableStock(p)>0?'#57956a':'#c95d96'};margin:-4px 0 6px;">${getProductAvailableStock(p)>0?`เหลือ ${getProductAvailableStock(p)} ชิ้น`:'สินค้าหมด/ถูกจอง'}</div>` : ''}
+            ${p.trackStock ? `<div style="font-size:9.5px;color:${getProductAvailableStock(p)>0?'#57956a':'var(--pink-deep)'};margin:-4px 0 6px;">${getProductAvailableStock(p)>0?`เหลือ ${getProductAvailableStock(p)} ชิ้น`:'สินค้าหมด/ถูกจอง'}</div>` : ''}
             <button class="btn-add-cart" ${p.trackStock && getProductAvailableStock(p)<=0 ? 'disabled' : ''} onclick="event.stopPropagation(); addToCart('${p.id}', this)">
               <svg class="cute-cart-svg" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L4.5 2H2"/></svg>
               <span>ใส่ตะกร้า</span>
@@ -4718,11 +4812,19 @@ ${lines}
     knownOrderIds=new Set();let firstSnapshot=true;
     orderListener=db.collection('orders').orderBy('createdAt','desc').onSnapshot(snap=>{
       snap.docChanges().forEach(change=>{if(change.type!=='added')return;const data=change.doc.data()||{};
-        if(firstSnapshot){knownOrderIds.add(change.doc.id);const created=data.createdAt?.toDate?data.createdAt.toDate().getTime():Number(data.createdAt||0);if(created&&Date.now()-created<180000)notifyNewOrder({...data,id:change.doc.id});}
+        if(firstSnapshot){knownOrderIds.add(change.doc.id);const created=data.createdAt?.toDate?data.createdAt.toDate().getTime():Number(data.createdAt||0);if(created&&Date.now()-created<300000)notifyNewOrder({...data,id:change.doc.id});}
         else if(!knownOrderIds.has(change.doc.id))notifyNewOrder({...data,id:change.doc.id});
         knownOrderIds.add(change.doc.id);
       });
       firstSnapshot=false;const liveOrders=snap.docs.map(d=>({id:d.id,...d.data()}));updateAdminOrderBadge(liveOrders);renderOrdersList(liveOrders);
+      const pendingOrders=liveOrders.filter(o=>!orderIsCompleted(o)&&!['ยกเลิก','ปฏิเสธสลิป - คืนสต็อกแล้ว','หมดเวลาจอง - คืนสต็อกแล้ว'].includes(o.status));
+      const pendingSessionKey='pastelPendingOrdersNotified:'+new Date().toISOString().slice(0,10);
+      if(sessionStorage.getItem(pendingSessionKey)!=='1' && pendingOrders.length){
+        sessionStorage.setItem(pendingSessionKey,'1');
+        const msg=`มีออเดอร์ที่ยังดำเนินการไม่เสร็จ ${pendingOrders.length} รายการ`;
+        showToast('📌 '+msg+' — แตะเมนูจัดการออเดอร์เพื่อตรวจสอบค่ะ');
+        if(orderNotificationsEnabled && 'Notification' in window && Notification.permission==='granted'){try{new Notification('📌 มีออเดอร์ค้างอยู่',{body:msg});}catch(e){}}
+      }
     },err=>showToast('โหลดออเดอร์ไม่ได้: '+err.message));
   }
   function openOrdersManagerBase(){
@@ -5442,13 +5544,28 @@ ${lines}
     setAdminInterface(false);
   }
 
+  // ใช้ Firestore เป็นแหล่งข้อมูลกลาง เพื่อให้ค่าที่ตั้งไว้ตรงกันทุกอุปกรณ์
+  // ป้องกันการเขียนวนกลับไปมาเมื่อรับค่าจาก onSnapshot
+  let applyingCloudSettings = false;
+  let siteSettingsReady = false;
+  function saveSiteSettingToCloud(docId, data) {
+    if (!isFirebaseConfigured || applyingCloudSettings || !siteSettingsReady) return Promise.resolve();
+    return db.collection('settings').doc(docId).set(data, { merge: true });
+  }
+
   async function saveStoreName() {
-    const name = document.getElementById('storeNameInput').value.trim();
-    if (!name) return;
-    document.querySelector('.brand-title').textContent = name;
-    if (isFirebaseConfigured) await db.collection('settings').doc('store').set({ name }, { merge: true });
-    hideModal('adminSettingsModal');
-    showToast('บันทึกชื่อร้านแล้ว ✨');
+    const name = (document.getElementById('storeNameInput')?.value || '').trim();
+    if (!name) return showToast('กรุณากรอกชื่อร้านก่อนค่ะ');
+    try {
+      localStorage.setItem('pastelStoreName', name);
+      const title = document.querySelector('.brand-title');
+      if (title) title.textContent = name;
+      await saveSiteSettingToCloud('store', { name });
+      hideModal('adminSettingsModal');
+      showToast(isFirebaseConfigured ? 'บันทึกชื่อร้านแล้ว ทุกอุปกรณ์จะอัปเดตตามค่ะ ✨' : 'บันทึกชื่อร้านในอุปกรณ์นี้แล้วค่ะ');
+    } catch (e) {
+      showToast('บันทึกชื่อร้านไม่สำเร็จ: ' + (e?.message || e));
+    }
   }
 
   async function deleteDocItem(col,id){
@@ -5545,6 +5662,10 @@ ${lines}
     else localStorage.removeItem('pastelCustomThemeSecondary');
     applyBrandTitleEffect();
     initSectionHeartAndTwinkleFX();
+    saveSiteSettingToCloud('theme', {
+      mode: 'single', accent: accentHex, secondary: secondaryHex || '',
+      duoColorState: null
+    }).catch(e => console.warn('Theme cloud save failed:', e));
   }
 
   const THEME_PRESETS = {
@@ -5579,7 +5700,9 @@ ${lines}
   function resetDefaultTheme() {
     localStorage.removeItem('pastelCustomThemeAccent');
     localStorage.removeItem('pastelCustomThemeSecondary');
+    localStorage.removeItem('pastelDuoColorState');
     localStorage.removeItem('pastelBrandEffect');
+    duoColorState = { color1: '#ee91bd', color2: '#ee91bd', mixMode: 'both', primaryChoice: 'c1' };
     applyThemeFromAccent('#ee91bd');
     const box = document.getElementById('extractedPaletteBox');
     if (box) box.style.display = 'none';
@@ -5771,6 +5894,7 @@ ${lines}
     const audio = document.getElementById('bgmAudio');
     const track = musicPlaylist[currentTrackIndex];
     if (!isPlaying) {
+      sessionStorage.removeItem('pastelMusicUserPaused');
       isPlaying = true;
       if (track && track.url) {
         audio.src = track.url;
@@ -5780,6 +5904,7 @@ ${lines}
       }
       showToast(`กำลังเล่น: ${track.title} 🎵`);
     } else {
+      sessionStorage.setItem('pastelMusicUserPaused', 'true');
       isPlaying = false;
       audio.pause();
       stopSoftSynthBgm();
@@ -5787,6 +5912,51 @@ ${lines}
     }
     updateMusicUI();
   }
+
+  /* เริ่มเพลงอัตโนมัติหลังแตะหน้าจอครั้งแรก
+     - ใช้ pointerup/touchend/click (iOS/Safari ไม่นับ pointerdown เป็น user gesture)
+     - ถ้าเบราว์เซอร์ยังไม่ยอมเล่น จะรอแตะครั้งถัดไปแล้วลองใหม่ จนกว่าจะเล่นได้
+     - ถ้าผู้ใช้กดหยุดเพลงเอง จะไม่เริ่มเองอีกในรอบนั้น */
+  let musicAutoStartDone = false;
+  let musicAutoStartBusy = false;
+  const MUSIC_AUTO_EVENTS = ['pointerup', 'touchend', 'click', 'keydown'];
+  function removeMusicAutoStartListeners() {
+    MUSIC_AUTO_EVENTS.forEach(ev => document.removeEventListener(ev, startMusicAfterFirstInteraction, true));
+  }
+  function startMusicAfterFirstInteraction(event) {
+    if (musicAutoStartDone || musicAutoStartBusy) return;
+    // ถ้ากดปุ่มเพลงเอง ให้ปุ่มจัดการเอง
+    if (event?.target?.closest?.('#playPauseBtn, .music-ctrl, .top-mini-music')) {
+      musicAutoStartDone = true; removeMusicAutoStartListeners(); return;
+    }
+    if (sessionStorage.getItem('pastelMusicUserPaused') === 'true') {
+      musicAutoStartDone = true; removeMusicAutoStartListeners(); return;
+    }
+    const audio = document.getElementById('bgmAudio');
+    const track = musicPlaylist[currentTrackIndex];
+    if (!audio) return;
+    if (isPlaying) { musicAutoStartDone = true; removeMusicAutoStartListeners(); return; }
+    if (!track?.url) {
+      isPlaying = true; startSoftSynthBgm(); updateMusicUI();
+      musicAutoStartDone = true; removeMusicAutoStartListeners(); return;
+    }
+    musicAutoStartBusy = true;
+    if (audio.getAttribute('src') !== track.url) audio.src = track.url;
+    const p = audio.play();
+    Promise.resolve(p).then(() => {
+      isPlaying = true;
+      musicAutoStartDone = true;
+      removeMusicAutoStartListeners();
+      updateMusicUI();
+    }).catch(err => {
+      // NotAllowedError = ยังไม่ผ่านเงื่อนไขของเบราว์เซอร์ → รอแตะครั้งถัดไป
+      if (err && err.name !== 'NotAllowedError') {
+        isPlaying = true; startSoftSynthBgm(); updateMusicUI();
+        musicAutoStartDone = true; removeMusicAutoStartListeners();
+      }
+    }).finally(() => { musicAutoStartBusy = false; });
+  }
+  MUSIC_AUTO_EVENTS.forEach(ev => document.addEventListener(ev, startMusicAfterFirstInteraction, { capture: true, passive: true }));
 
   function changeTrack(dir) {
     currentTrackIndex = (currentTrackIndex + dir + musicPlaylist.length) % musicPlaylist.length;
@@ -6600,6 +6770,11 @@ ${lines}
     syncDuoPickerUI();
     applyBrandTitleEffect();
     initSectionHeartAndTwinkleFX();
+    saveSiteSettingToCloud('theme', {
+      mode: 'duo', accent: localStorage.getItem('pastelCustomThemeAccent') || '',
+      secondary: localStorage.getItem('pastelCustomThemeSecondary') || '',
+      duoColorState: { ...duoColorState }
+    }).catch(e => console.warn('Theme cloud save failed:', e));
   }
 
   function onDuoControlChange() {
@@ -6715,7 +6890,7 @@ ${lines}
     localStorage.setItem('pastelBrandEffect', JSON.stringify({ mode, a, b }));
     applyBrandTitleEffect();
     if (isFirebaseConfigured) {
-      try { await db.collection('settings').doc('brandEffect').set({ mode, a, b }, { merge: true }); }
+      try { await saveSiteSettingToCloud('brandEffect', { mode, a, b }); }
       catch (e) { showToast('บันทึกสีชื่อร้านไม่สำเร็จ: ' + e.message); return; }
     }
     showToast('บันทึกสีชื่อร้านแล้วค่ะ ✨');
@@ -7138,6 +7313,18 @@ ${lines}
   loadSectionCardFxConfig();
   const savedThemeAccent = localStorage.getItem('pastelCustomThemeAccent');
   const savedThemeSecondary = localStorage.getItem('pastelCustomThemeSecondary') || '';
+  const cachedBrandEffect = localStorage.getItem('pastelBrandEffect');
+  if (cachedBrandEffect) {
+    try {
+      const cfg = JSON.parse(cachedBrandEffect);
+      const mode = document.getElementById('brandColorMode');
+      const a = document.getElementById('brandColorA');
+      const b = document.getElementById('brandColorB');
+      if (mode && cfg.mode) mode.value = cfg.mode;
+      if (a && cfg.a) a.value = cfg.a;
+      if (b && cfg.b) b.value = cfg.b;
+    } catch (e) {}
+  }
   if (savedThemeAccent) applyThemeFromAccent(savedThemeAccent, savedThemeSecondary);
   const savedChannels = localStorage.getItem('pastelContactChannels');
   if (savedChannels) {
